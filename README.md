@@ -1,76 +1,62 @@
 
-# Minishell
+# 42 Minishell Project
 
-A simplified UNIX shell implemented in C
+![Language](https://img.shields.io/badge/Language-C-blue.svg)
+![School](https://img.shields.io/badge/School-42%20Network-black.svg)
 
-Minishell is a project from the 42 curriculum that consists of building a small, fully functional shell using C and low-level system calls.
-The objective is to reproduce the core behavior of a UNIX shell while applying concepts such as processes, file descriptors, signals, pipes, environment variables, and command execution.
+A custom UNIX shell (minishell) written in C, inspired by `bash`. This project is part of the 42 curriculum and implements command parsing, execution, pipes, I/O redirection, and environment variables.
 
-🚀 Features
+## 📖 About This Project
 
-Command execution with PATH resolution
+**Minishell** is one of the most challenging and rewarding projects at 42. The objective is to create a lightweight, functional UNIX shell from scratch in C. This involves managing processes, parsing complex user input, handling signals, and replicating many of `bash`'s core functionalities.
 
-Built-ins implemented:
+This project demonstrates a deep understanding of:
+* Process management (`fork`, `execve`, `wait`)
+* File descriptor manipulation (I/O redirection)
+* Inter-process communication (pipes)
+* Signal handling (`SIGINT`, `SIGQUIT`)
+* Memory management
+* Input parsing and tokenization
 
-echo
+## 🚀 Core Features
 
-cd
+* **Interactive Prompt:** Displays a prompt and waits for user input.
+* **Command Parsing:** Correctly parses commands, arguments, and special operators.
+* **Command Execution:** Finds and executes system binaries (e.g., `ls`, `grep`) using the `$PATH` variable.
+* **Pipes (`|`):** Supports multiple pipes (e.g., `cat file | grep "word" | wc -l`).
+* **I/O Redirection:**
 
-pwd
+    * `<`: Redirects standard input.
+    * `>`: Redirects standard output (truncates file).
+    * `>>`: Appends standard output.
+* **Environment Variables:** Handles expansion of variables (e.g., `$USER`, `$HOME`) and the exit status (`$?`).
+* **Built-in Commands:**
 
-export
+    * `echo` (with `-n` option)
+    * `cd` (with relative or absolute paths)
+    * `pwd`
+    * `export` (for managing environment variables)
+    * `unset`
+    * `env`
+    * `exit`
+* **Signal Handling:**
 
-unset
+    * `Ctrl-C` (`SIGINT`): Displays a new prompt without exiting the shell.
+    * `Ctrl-D` (`EOF`): Exits the shell.
+    * `Ctrl-\` (`SIGQUIT`): Does nothing.
 
-env
+## ⚙️ How to Use
 
-exit
+### 1. Compilation
 
-Support for:
+Clone the repository and compile the project using the provided `Makefile`.
 
-Quotes (' ' and " ")
+```bash
+# Clone this repository
+git clone git@github.com:Drewaan/Minishell.git
 
-Redirections (>, >>, <)
+# Go into the directory
+cd minishell
 
-Pipes (cmd1 | cmd2)
-
-Here-documents
-
-Environment variable expansion ($VAR)
-
-Proper handling of signals (SIGINT, SIGQUIT)
-
-Error management following bash-like behavior
-
-🛠️ Technical Overview
-
-Minishell uses:
-
-fork, execve and wait for process creation and management
-
-dup2 and pipe for file descriptor routing and pipelines
-
-readline for interactive input
-
-A custom parser for tokenization, redirections and pipelines
-
-An execution engine capable of running built-ins or external commands
-
-🧱 Compilation
-
-To compile the project, simply run:
-
+# Compile the project
 make
-
-
-This will generate the minishell executable.
-
-🎯 Project Goals
-
-Understand how a real shell works internally
-
-Learn process creation and synchronization
-
-Manipulate file descriptors and I/O redirections
-
-Implement robust memory management and error handling
